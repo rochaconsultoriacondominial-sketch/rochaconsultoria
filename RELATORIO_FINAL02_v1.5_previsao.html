@@ -1,0 +1,2203 @@
+&lt;!-- Versão v1.5 - CSS unificado e limpeza de estilos --&gt;
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Controle de Serviços do Condomínio</title>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- DataTables -->
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet"/>
+<!-- Optional small icons -->
+<style>
+    body { padding: 18px; font-family: Arial, sans-serif; background: #f8f9fa; }
+    .title-main { font-weight: 700; font-size: 1.9rem; text-align: center; margin-bottom: 18px; }
+    .card-section { margin-bottom: 18px; }
+    .service-buttons .btn { min-width: 130px; }
+    .btn-smx { padding: .25rem .5rem; font-size: .8rem; } /* custom small */
+    .last-comment { color: #444; font-size: .9rem; }
+    .actions-td .btn { margin-right: 6px; }
+    .dataTables_wrapper .dataTables_length select { width: auto; display:inline-block; }
+  
+  .historico-box { max-height: 200px; overflow-y: auto; background:#f8f9fa; border:1px solid #ddd; padding:8px; font-size:.9rem; }
+  .historico-item { margin-bottom:6px; border-bottom:1px dashed #ccc; padding-bottom:4px; }
+
+</style>
+<style>
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size:18px;
+    color: #1f2937;
+}
+h1, h2, h3, h4, h5, h6, strong {
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 600;
+    color: #111827;
+}
+button {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    padding: 8px 14px !important;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#etapa1Controls button,
+#backupIncrementalPanel button {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    transition: background 0.2s;
+}
+#etapa1Controls button:hover,
+#backupIncrementalPanel button:hover {
+    background: #e5e7eb;
+}
+#dashboardPanel strong,
+#backupIncrementalPanel strong {
+    font-size: 18px;
+}
+#tabelaServicos th {
+    font-size: 15px;
+    font-weight: 600;
+}
+#tabelaServicos td {
+    font-size:18px;
+}
+</style>
+<style>
+/* Botões principais (serviços) */
+#botoesServicos button {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 10px 16px !important;
+    margin: 4px;
+    border-radius: 8px;
+}
+
+/* Botões secundários (editar, excluir, backups, etc.) */
+#tabelaServicos button,
+#backupIncrementalPanel button,
+#etapa1Controls button {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    padding: 4px 8px !important;
+    margin: 2px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Garantir alinhamento horizontal */
+#tabelaServicos td .btn-group {
+    display: flex;
+    gap: 4px;
+}
+</style>
+<style>
+/* Botão Cadastrar Serviço - destaque especial */
+#btnAddServico {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 10px 18px !important;
+    height: 100% !important;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #1d4ed8;
+}
+</style>
+<style>
+/* Botão Cadastrar Serviço - verde e mais alto */
+#btnAddServico {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 10px 18px !important;
+    height: calc(100% + 11px) !important; /* aumenta ~3mm */
+    background-color: #16a34a; /* verde */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #15803d;
+}
+</style>
+<style>
+/* Botão Cadastrar Serviço - verde e ainda mais alto */
+#btnAddServico {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 10px 18px !important;
+    height: calc(100% + 48px) !important; /* 11px + 37px ≈ 48px (~13mm) */
+    background-color: #16a34a; /* verde */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #15803d;
+}
+</style>
+<style>
+/* Botão Cadastrar Serviço - verde e gigante (5 cm de altura extra) */
+#btnAddServico {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    padding: 12px 20px !important;
+    height: calc(100% + 189px) !important; /* +5cm */
+    background-color: #16a34a; /* verde */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #15803d;
+}
+</style>
+<style>
+/* Botão Cadastrar Serviço - verde e super gigante (10 cm de altura extra) */
+#btnAddServico {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    padding: 14px 24px !important;
+    height: calc(100% + 378px) !important; /* +10cm */
+    background-color: #16a34a; /* verde */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #15803d;
+}
+</style>
+<style>
+.linha-tracejada {
+  border-top: 1px dashed #ccc;
+  margin: 20px 0;
+}
+@media print {
+  .linha-tracejada {
+    border: none !important;
+    page-break-before: always;
+  }
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script><style>
+.page-break {
+  page-break-before: always;
+}
+.section-title {
+  font-weight: bold;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+.section-wrapper {
+  page-break-inside: avoid;
+}
+</style><style>
+#relatorioPreview h2,
+#relatorioPreview h3,
+#relatorioPreview h4 {
+  display: inline-block;
+  border-bottom: 4px solid #FF6600;
+  padding-bottom: 4px;
+  margin-bottom: 20px; /* espaçamento maior para dar respiro */
+}
+</style><style>
+    body { padding: 18px; font-family: Arial, sans-serif; background: #f8f9fa; }
+    .title-main { font-weight: 700; font-size: 1.9rem; text-align: center; margin-bottom: 18px; }
+    .card-section { margin-bottom: 18px; }
+    .service-buttons .btn { min-width: 130px; }
+    .btn-smx { padding: .25rem .5rem; font-size: .8rem; } /* custom small */
+    .last-comment { color: #444; font-size: .9rem; }
+    .actions-td .btn { margin-right: 6px; }
+    .dataTables_wrapper .dataTables_length select { width: auto; display:inline-block; }
+  
+  .historico-box { max-height: 200px; overflow-y: auto; background:#f8f9fa; border:1px solid #ddd; padding:8px; font-size:.9rem; }
+  .historico-item { margin-bottom:6px; border-bottom:1px dashed #ccc; padding-bottom:4px; }
+
+</style><style>
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 14px;
+    color: #1f2937;
+}
+h1, h2, h3, h4, h5, h6, strong {
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 600;
+    color: #111827;
+}
+button {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    padding: 8px 14px !important;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#etapa1Controls button,
+#backupIncrementalPanel button {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    transition: background 0.2s;
+}
+#etapa1Controls button:hover,
+#backupIncrementalPanel button:hover {
+    background: #e5e7eb;
+}
+#dashboardPanel strong,
+#backupIncrementalPanel strong {
+    font-size: 18px;
+}
+#tabelaServicos th {
+    font-size: 15px;
+    font-weight: 600;
+}
+#tabelaServicos td {
+    font-size: 14px;
+}
+</style><style>
+/* Botões principais (serviços) */
+#botoesServicos button {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 10px 16px !important;
+    margin: 4px;
+    border-radius: 8px;
+}
+
+/* Botões secundários (editar, excluir, backups, etc.) */
+#tabelaServicos button,
+#backupIncrementalPanel button,
+#etapa1Controls button {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    padding: 4px 8px !important;
+    margin: 2px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Garantir alinhamento horizontal */
+#tabelaServicos td .btn-group {
+    display: flex;
+    gap: 4px;
+}
+</style><style>
+/* Botão Cadastrar Serviço - destaque especial */
+#btnAddServico {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 10px 18px !important;
+    height: 100% !important;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #1d4ed8;
+}
+</style><style>
+/* Botão Cadastrar Serviço - verde e mais alto */
+#btnAddServico {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 10px 18px !important;
+    height: calc(100% + 11px) !important; /* aumenta ~3mm */
+    background-color: #16a34a; /* verde */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #15803d;
+}
+</style><style>
+/* Botão Cadastrar Serviço - verde e ainda mais alto */
+#btnAddServico {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 10px 18px !important;
+    height: calc(100% + 48px) !important; /* 11px + 37px ≈ 48px (~13mm) */
+    background-color: #16a34a; /* verde */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #15803d;
+}
+</style><style>
+/* Botão Cadastrar Serviço - verde e gigante (5 cm de altura extra) */
+#btnAddServico {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    padding: 12px 20px !important;
+    height: calc(100% + 189px) !important; /* +5cm */
+    background-color: #16a34a; /* verde */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #15803d;
+}
+</style><style>
+/* Botão Cadastrar Serviço - verde e super gigante (10 cm de altura extra) */
+#btnAddServico {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    padding: 14px 24px !important;
+    height: calc(100% + 378px) !important; /* +10cm */
+    background-color: #16a34a; /* verde */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+#btnAddServico:hover {
+    background-color: #15803d;
+}
+</style><style>
+/* === Estilos Unificados v1.5 === */
+
+/* Layout geral */
+body {
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* Container de seções */
+.container-section {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Card padrão */
+.card-section {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Títulos */
+.titulo-sessao {
+  font-weight: bold;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid orange;
+  padding-bottom: 0.25rem;
+}
+
+/* Cards de previsão de chuva */
+.card-previsao {
+  min-width: 150px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  text-align: center;
+  padding: 0.5rem;
+}
+</style></head>
+<body>
+<div class="container">
+<div class="title-main">Controle de Serviços do Condomínio</div>
+<!-- CONDOMÍNIO -->
+<div class="card card-section p-3">
+<div class="row align-items-center g-2">
+<div class="col-md-3">
+<label class="form-label fw-bold fs-5" style="position: relative; top: 1mm; left: 1cm">Nome do Condomínio</label>
+</div>
+<div class="col-md-5">
+<select class="form-select" id="condominioSelect"></select>
+</div>
+<div class="col-md-4 d-flex gap-2">
+<input class="form-control" id="novoCondominio" placeholder="Novo condomínio (digite e clique Adicionar)"/>
+<button class="btn btn-success btn-smx" id="btnAddCondo">Adicionar</button>
+<button class="btn btn-danger btn-smx" id="btnRemoveCondo">Remover</button>
+</div>
+</div>
+</div>
+<!-- CADASTRAR SERVIÇO -->
+<div class="card card-section p-3">
+<div class="d-flex justify-content-between align-items-center mb-2">
+<h5 class="mb-0">Escolher um serviço previamente cadastrado abaixo ou usar o campo descrição para cadastrar algo diferente</h5>
+</div>
+<!-- Botões rápidos logo abaixo do título -->
+<div class="service-buttons mb-3">
+<div class="row g-2"><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('AVCB')">AVCB</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('CFTV')">CFTV</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('DDT')">DDT</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Desentupimento')">Desentupimento</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Elevador')">Elevador</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Elétrica')">Elétrica</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Encanador')">Encanador</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Fachada')">Fachada</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Impermeabilização')">Impermeabilização</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Jurídico')">Jurídico</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Limpeza Caixa d\\'Água')">Limpeza Caixa d'Água</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Limpeza Caixa de Gordura')">Limpeza Caixa de Gordura</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Limpeza Filtro Anual')">Limpeza Filtro Anual</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Limpeza Filtro Semanal')">Limpeza Filtro Semanal</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Pintura')">Pintura</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Sabesp/CPFL')">Sabesp/CPFL</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Serralheiro')">Serralheiro</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('SPDA')">SPDA</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Seguro')">Seguro</button></div><div class="col-6 col-md-3"><button class="btn btn-primary btn-sm w-100" onclick="preencherServico('Telhado / Calha')">Telhado / Calha</button></div></div>
+</div>
+<!-- Formulário em grid -->
+<div class="row g-2 align-items-end">
+<div class="col-md-4">
+<label class="form-label">Descrição</label>
+<input class="form-control" id="descricao" placeholder="Descreva o serviço (ou use botão rápido)"/>
+</div>
+<div class="col-md-3">
+<label class="form-label">Data Agendada</label>
+<input class="form-control" id="dataAgendada" type="date"/>
+</div>
+<div class="col-md-3">
+<label class="form-label">Previsão de Conclusão</label>
+<input class="form-control" id="previsaoConclusao" type="date"/>
+</div>
+<div class="col-md-2">
+<label class="form-label">Status</label>
+<select class="form-select" id="status">
+<option value="Em Planejamento">Em Planejamento</option>
+<option value="Pendente">Pendente</option>
+<option value="Em Andamento">Em Andamento</option>
+<option value="Concluído">Concluído</option>
+</select>
+</div>
+<div class="col-md-9">
+<label class="form-label">Comentários</label>
+<textarea class="form-control" id="comentarios" placeholder="Observações / histórico (será preservado)" rows="2"></textarea>
+</div><div class="col-md-3 d-flex align-items-center"><button class="bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-6 rounded shadow w-full" id="btnAddServico" style="padding-top: 1.1rem; padding-bottom: 1.1rem">Cadastrar Serviço</button></div><div class="col-md-3 d-flex align-items-stretch h-100" style="height:100%;"></div>
+<div class="col-12 d-flex gap-2 mt-2">
+<button class="btn btn-outline-secondary" id="btnBackupJSON">💾 Backup JSON Manual</button>
+<button class="btn btn-outline-secondary" id="btnBackupHTML">📄 Backup HTML Manual</button>
+<button class="btn btn-outline-info" id="btnDownloadAutoBackup">⬇️ Download Último Auto-Backup</button>
+</div>
+</div>
+</div>
+<!-- Tabela: serviços cadastrados -->
+<div class="card card-section p-3">
+<div class="d-flex justify-content-between align-items-center mb-2">
+<h5 class="mb-0">Serviços Cadastrados</h5>
+<div>
+<label class="me-2">Mostrar por página:</label>
+<!-- DataTables control will override this, but keep as visual -->
+</div>
+</div>
+<div id="etapa1Controls" style="margin-bottom:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+<div style="display:flex; gap:6px; align-items:center;">
+<button class="etp-btn" data-filter-status="Todos" type="button">Todos</button>
+<button class="etp-btn" data-filter-status="Concluído" type="button">Concluídos</button>
+<button class="etp-btn" data-filter-status="Em Andamento" type="button">Em Andamento</button>
+<button class="etp-btn" data-filter-status="Em Planejamento" type="button">Em Planejamento</button>
+<button class="etp-btn" data-filter-status="Pendente" type="button">Pendente</button>
+</div>
+<input id="searchServiceInput" placeholder="Pesquisar por condomínio ou descrição..." style="flex:1; padding:6px 8px; border:1px solid #ccc; border-radius:4px; min-width:220px;"/>
+</div>
+<div id="dashboardPanel" style="background:#fff; padding:10px; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:12px;">
+<strong>📊 Dashboard de Serviços</strong>
+<div id="dashboardResumo" style="margin-top:6px; color:#333;"></div>
+<div id="dashboardAtrasados" style="margin-top:6px; color:#b91c1c;"></div>
+</div>
+<div id="backupIncrementalPanel" style="background:#fff; padding:10px; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin:12px 0;">
+<strong>💾 Backups Incrementais</strong>
+<div id="listaBackups" style="margin-top:6px; font-size:13px; color:#333;"></div>
+</div>
+<table class="display table table-striped" id="tabelaServicos" style="width:100%">
+<thead>
+<tr>
+<th>Condomínio</th>
+<th>Descrição</th>
+<th class="data-agendada">Data Agendada</th>
+<th class="previsao-conclusao">Previsão de Conclusão</th>
+<th class="status">Status</th>
+<th>Último Comentário</th>
+<th>Origem</th>
+<th>Ações</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+<!-- RELATÓRIOS -->
+<div class="card card-section p-3">
+<h5>Relatórios</h5>
+<!-- Linha 1: Relatório Prévia -->
+<div class="row g-2 align-items-end mb-3">
+<div class="col-md-4">
+<label class="form-label">Condomínio</label>
+<select class="form-select" id="relatorioCondominio">
+<option value="">Todos</option>
+</select>
+</div>
+<div class="col-md-4">
+<label class="form-label">Período</label>
+<select class="form-select" id="relatorioPeriodo">
+<option value="semanal">Semanal</option>
+<option value="mensal">Mensal</option>
+<option value="semestral">Semestral</option>
+<option value="anual">Anual</option>
+</select>
+</div>
+<div class="col-md-4 d-flex gap-2">
+<button class="btn btn-success" id="btnGerarRelatorio">Gerar Relatório (Prévia)</button>
+<button class="btn btn-warning" id="btnImprimirRelatorio">Imprimir Relatório (PDF)</button>
+</div>
+</div>
+<!-- Linha 2: Relatório Final -->
+<div class="row g-2 align-items-end">
+<div class="col-md-4">
+<label class="form-label">Condomínio</label>
+<select class="form-select" id="relatorioCondominioFinal">
+<option value="">Todos</option>
+</select>
+</div>
+<div class="col-md-4 d-flex gap-2">
+<div class="flex-fill">
+<label class="form-label">Data Início</label>
+<input class="form-control" id="relatorioDataInicio" type="date"/>
+</div>
+<div class="flex-fill">
+<label class="form-label">Data Fim</label>
+<input class="form-control" id="relatorioDataFim" type="date"/>
+</div>
+</div>
+<div class="col-md-4 d-flex gap-2">
+<button class="btn btn-primary" id="btnGerarRelatorioFinal">Gerar Relatório Final (Canvas)</button>
+<button class="btn btn-danger" id="btnImprimirRelatorioFinal">Imprimir Relatório Final (PDF)</button>
+<button class="btn btn-warning" id="btnEditarAtividades">Editar Atividades</button>
+</div>
+</div>
+<div class="mt-3" id="relatorioPreview"></div>
+</div>
+<button class="btn btn-secondary btn-sm ms-2" onclick="exportarDados()">Exportar Dados</button><button class="btn btn-secondary btn-sm ms-2" onclick="document.getElementById('importFile').click()">Importar Dados</button><input id="importFile" onchange="importarDados(event)" style="display:none" type="file"/></div>
+<!-- Edit modal -->
+<div class="modal fade" id="modalEditar" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Editar Serviço</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<input id="editIndex" type="hidden"/>
+<div class="mb-2"><label class="form-label">Descrição</label><input class="form-control" id="editDescricao"/></div>
+<div class="row g-2">
+<div class="col"><label class="form-label">Data Agendada</label><input class="form-control" id="editData" type="date"/></div>
+<div class="col"><label class="form-label">Previsão de Conclusão</label><input class="form-control" id="editPrevisao" type="date"/></div>
+<div class="col"><label class="form-label">Status</label>
+<select class="form-select" id="editStatus">
+<option value="Em Planejamento">Em Planejamento</option>
+<option value="Pendente">Pendente</option>
+<option value="Em Andamento">Em Andamento</option>
+<option value="Concluído">Concluído</option>
+</select>
+</div>
+</div>
+<div class="mb-2"><label class="form-label">Novo Comentário</label><textarea class="form-control" id="editComentario" rows="2"></textarea></div>
+<div class="mb-1 small text-muted">O histórico de comentários será preservado; a tabela mostrará o último.</div>
+<h6>Histórico de Atualizações</h6>
+<div class="historico-box" id="historicoContainer"></div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+<button class="btn btn-primary" id="btnSalvarEdicao">Salvar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- JS libs -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+/* ------------- App state and persistence ------------- */
+const STORAGE_KEY = 'cs_condominio_data_v1';
+const AUTO_BACKUPS_KEY = 'cs_auto_backups_v1'; // array of backups
+let state = { condominios: [], servicos: [] };
+
+function loadState(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try { state = JSON.parse(raw); } catch(e){}
+  } else {
+    // initial condominios (alphabetical)
+    state.condominios = [
+      "Aline","Center Palmares","Colonial","Corveta","Edificio Praia","Feliciana Piedade Martins",
+      "Guanabara VII","Icaraí","Itararé","José Lamacchia","M Apene","Marisol","Mont Laurier",
+      "Olavo Tadey","Parque Bitaru","Parque Suiço","Residencial Embaré","Triunfo","Ubatuba",
+      "Vera Lucia II","Villagio João de Barros","Wlady"
+    ];
+    state.servicos = [];
+    saveState();
+  }
+}
+function saveState(triggerAutoBackup=true){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (triggerAutoBackup) autoBackup();
+}
+/* Auto backup: store timestamped snapshot in localStorage array (keeps last 20) */
+function autoBackup(){
+  try{
+    const arrRaw = localStorage.getItem(AUTO_BACKUPS_KEY);
+    const arr = arrRaw ? JSON.parse(arrRaw) : [];
+    const snapshot = {
+      ts: new Date().toISOString(),
+      data: JSON.stringify(state)
+    };
+    arr.unshift(snapshot);
+    if (arr.length>20) arr.pop();
+    localStorage.setItem(AUTO_BACKUPS_KEY, JSON.stringify(arr));
+    // keep last snapshot available for download
+    localStorage.setItem('cs_last_auto_backup', JSON.stringify(snapshot));
+  }catch(e){}
+}
+
+/* Download helpers */
+function downloadFile(filename, content, mime='application/json'){
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a);
+  a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+/* ------------- UI rendering and helpers ------------- */
+let table = null;
+function populateCondominios(){
+  const sel = document.getElementById('condominioSelect');
+  const relSel = document.getElementById('relatorioCondominio');
+  const relFinal = document.getElementById('relatorioCondominioFinal');
+  if(sel) sel.innerHTML = '';
+  if(relSel) relSel.innerHTML = '<option value="">Todos</option>';
+  if(relFinal) relFinal.innerHTML = '<option value="">Todos</option>';
+  (state.condominios||[]).slice().sort((a,b)=>a.localeCompare(b)).forEach(c => {
+    if(sel){
+      const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o);
+    }
+    if(relSel){
+      const o2 = document.createElement('option'); o2.value = c; o2.textContent = c; relSel.appendChild(o2);
+    }
+    if(relFinal){
+      const o3 = document.createElement('option'); o3.value = c; o3.textContent = c; relFinal.appendChild(o3);
+    }
+  });
+  // attach sync listeners so selecting in one updates the others
+  attachCondominioSync();
+}
+
+function attachCondominioSync(){
+  const ids = ['condominioSelect','relatorioCondominio','relatorioCondominioFinal'];
+  const sels = ids.map(id => document.getElementById(id)).filter(Boolean);
+  sels.forEach(s => {
+    if(s.dataset._condAttached) return;
+    s.addEventListener('change', function(e){
+      const val = e.target.value;
+      sels.forEach(s2 => { if(s2 !== e.target) s2.value = val; });
+    });
+    s.dataset._condAttached = '1';
+  });
+}
+
+function renderTable(){
+  // destroy datatable if exists
+  if (table) { table.destroy(); $('#tabelaServicos tbody').empty(); }
+  const tbody = document.querySelector('#tabelaServicos tbody');
+  tbody.innerHTML = '';
+  state.servicos.forEach((s, idx) => {
+    const tr = document.createElement('tr');
+    // Último comentário
+    const lastComment = Array.isArray(s.comentarios) && s.comentarios.length ? s.comentarios[s.comentarios.length-1] : '';
+    tr.innerHTML = `
+      <td>${s.condominio}</td>
+      <td>${escapeHtml(s.descricao)}</td>
+      <td>${s.dataAgendada || ''}</td>
+      <td>${s.previsaoConclusao || ''}</td>
+      <td>${s.status}</td>
+      <td class="last-comment">${escapeHtml(lastComment)}</td>
+      <td>${s.origem || "Manual"}</td>
+      <td class="actions-td">
+        <div class="d-flex gap-1">
+          <button class="btn btn-sm btn-warning" onclick="abrirEditar(${idx})">Editar</button>
+          <button class="btn btn-sm btn-danger" onclick="excluirServico(${idx})">Excluir</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Initialize DataTable with search and page length options
+  table = $('#tabelaServicos').DataTable({
+    pageLength: 10,
+    lengthMenu: [ [10,25,50,100], [10,25,50,100] ],
+    columnDefs: [{targets: "data-agendada", width: "100px"},{targets: "previsao-conclusao", width: "120px"},{targets: "status", width: "180px"}],
+    destroy: true,
+    language: {
+      url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/pt-BR.json"
+    }
+  });
+}
+
+/* escape to avoid XSS in displayed fields */
+function escapeHtml(text){
+  if (!text) return '';
+  return String(text).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]); });
+}
+
+/* ------------- Actions: Condominio ------------- */
+document.getElementById('btnAddCondo').addEventListener('click', ()=>{
+  const novo = document.getElementById('novoCondominio').value.trim();
+  if (!novo) { alert('Digite o nome do condomínio.'); return; }
+  if (!state.condominios.includes(novo)){
+    state.condominios.push(novo);
+    saveState();
+    populateCondominios(); document.getElementById('novoCondominio').value='';
+    toast('Condomínio adicionado');
+  } else { alert('Condomínio já cadastrado.'); }
+});
+
+document.getElementById('btnRemoveCondo').addEventListener('click', ()=>{
+  const senha = prompt('Digite a senha para remover condomínio:');
+  if (senha !== '3232'){ alert('Senha incorreta'); return; }
+  const sel = document.getElementById('condominioSelect');
+  const val = sel.value;
+  if (!val) return;
+  const idx = state.condominios.indexOf(val);
+  if (idx>-1){
+    if (!confirm('Remover condomínio "'+val+'"? Isso não removerá serviços já cadastrados.')) return;
+    state.condominios.splice(idx,1); saveState(); populateCondominios();
+    toast('Condomínio removido');
+  }
+});
+
+/* ------------- Actions: Serviços ------------- */
+document.getElementById('btnAddServico').addEventListener('click', ()=>{
+  const cond = document.getElementById('condominioSelect').value;
+  const desc = document.getElementById('descricao').value.trim();
+  const dataAg = document.getElementById('dataAgendada').value;
+  const previsao = document.getElementById('previsaoConclusao').value;
+  const status = document.getElementById('status').value;
+  const comment = document.getElementById('comentarios').value.trim();
+
+  if (!cond || !desc || !dataAg){ alert('Preencha Condominio, Descrição e Data Agendada.'); return; }
+
+  // validação de datas: não permitir data passada para Data Agendada
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const dAg = new Date(dataAg);
+  if (dAg < hoje) { if(!confirm('A Data Agendada está no passado. Deseja continuar?')) return; }
+
+  const item = { condominio: cond, descricao: desc, dataAgendada: dataAg, previsaoConclusao: previsao || '', status: status, comentarios: [], historico: [], origem: 'Manual' };
+  if (comment) item.comentarios.push(comment);
+
+  // histórico inicial
+  item.historico.push({ts:new Date().toLocaleString(), acao:`Serviço criado: ${desc} [${status}]`});
+  if (comment) item.historico.push({ts:new Date().toLocaleString(), acao:`Comentário inicial: ${comment}`});
+
+  state.servicos.push(item);
+
+// lógica de recorrência automática
+let diasRecorrencia = null;
+if (desc === "Limpeza Filtro Semanal") diasRecorrencia = 15;
+else if (desc === "Limpeza Filtro Anual") diasRecorrencia = 365;
+else if (desc === "Limpeza Caixa d'Água") diasRecorrencia = 365;
+else if (desc === "DDT") diasRecorrencia = 180;
+else if (desc === "Limpeza Caixa de Gordura") diasRecorrencia = 180;
+else if (desc === "SPDA") diasRecorrencia = 365;
+else if (desc === "Seguro") diasRecorrencia = 365;
+
+if (diasRecorrencia) {
+    let proxData = new Date(dataAg);
+    proxData.setDate(proxData.getDate() + diasRecorrencia);
+    let proxDataStr = proxData.toISOString().split('T')[0];
+    const itemRecorrente = { origem: 'Automático',
+        condominio: cond,
+        descricao: desc,
+        dataAgendada: proxDataStr,
+        previsaoConclusao: '',
+        status: "Em Planejamento",
+        comentarios: ["Agendado automaticamente"],
+        historico: []
+    };
+    itemRecorrente.historico.push({ts:new Date().toLocaleString(), acao:`Serviço recorrente criado automaticamente (${diasRecorrencia} dias)`});
+    state.servicos.push(itemRecorrente);
+}
+
+  saveState();
+  renderTable();
+  atualizarEstatisticas();
+  clearForm();
+  toast('Serviço cadastrado');
+});
+
+function clearForm(){
+  document.getElementById('descricao').value = '';
+  document.getElementById('dataAgendada').value = '';
+  document.getElementById('previsaoConclusao').value = '';
+  document.getElementById('comentarios').value = '';
+  document.getElementById('status').value = 'Em Planejamento';
+}
+
+/* Editar */
+function abrirEditar(index){
+  const s = state.servicos[index];
+  if (!s) return;
+  document.getElementById('editIndex').value = index;
+  document.getElementById('editDescricao').value = s.descricao;
+  document.getElementById('editData').value = s.dataAgendada;
+  document.getElementById('editPrevisao').value = s.previsaoConclusao || '';
+  document.getElementById('editStatus').value = s.status;
+  document.getElementById('editComentario').value = '';
+
+  // render histórico
+  const histDiv = document.getElementById('historicoContainer');
+  histDiv.innerHTML = (s.ultimoHistorico ? [s.ultimoHistorico] : []||[]).map(h=>`<div class="historico-item"><b>${h.ts}</b><br>${h.acao}</div>`).join('');
+
+  const modal = new bootstrap.Modal(document.getElementById('modalEditar'));
+  modal.show();
+}
+
+document.getElementById('btnSalvarEdicao').addEventListener('click', ()=>{
+  const idx = Number(document.getElementById('editIndex').value);
+  if (Number.isNaN(idx)) return;
+  const s = state.servicos[idx];
+  s.descricao = document.getElementById('editDescricao').value.trim();
+  s.dataAgendada = document.getElementById('editData').value;
+  s.previsaoConclusao = document.getElementById('editPrevisao').value;
+  s.status = document.getElementById('editStatus').value;
+  const newComment = document.getElementById('editComentario').value.trim();
+  let changes = [];
+  if (newComment){ 
+    s.comentarios.push(newComment); 
+    changes.push(`Comentário adicionado: "${newComment}"`);
+  }
+  if (changes.length>0 || true){
+    if (!s.ultimoHistorico ? [s.ultimoHistorico] : []) s.ultimoHistorico ? [s.ultimoHistorico] : [] = [];
+    let detalhes = [];
+    if (s.descricao !== document.getElementById('editDescricao').value.trim()) detalhes.push(`Descrição alterada`);
+    if (s.dataAgendada !== document.getElementById('editData').value) detalhes.push(`Data Agendada alterada`);
+    if (s.previsaoConclusao !== document.getElementById('editPrevisao').value) detalhes.push(`Previsão alterada`);
+    if (s.status !== document.getElementById('editStatus').value) detalhes.push(`Status alterado`);
+    detalhes = detalhes.concat(changes);
+    if (detalhes.length) s.ultimoHistorico ? [s.ultimoHistorico] : [].push({ts:new Date().toLocaleString(), acao:detalhes.join('; ')});
+  }
+  saveState();
+  renderTable();
+  atualizarEstatisticas();
+  bootstrap.Modal.getInstance(document.getElementById('modalEditar')).hide();
+  toast('Serviço atualizado');
+});
+
+/* Excluir serviço */
+function excluirServico(index){
+  if (!confirm('Excluir serviço?')) return;
+  state.servicos.splice(index,1); saveState();
+  renderTable(); atualizarEstatisticas();
+  toast('Serviço excluído');
+}
+
+/* Preencher a descrição via botão rápido */
+function preencherServico(txt){
+  document.getElementById('descricao').value = txt;
+  window.scrollTo({top: document.getElementById('descricao').offsetTop - 80, behavior:'smooth'});
+}
+
+/* ------------- Backups ------------- */
+/* Manual JSON */
+document.getElementById('btnBackupJSON').addEventListener('click', ()=>{
+  downloadFile('backup_servicos.json', JSON.stringify(state, null, 2), 'application/json');
+});
+
+/* Manual HTML backup: downloads current page HTML */
+document.getElementById('btnBackupHTML').addEventListener('click', ()=>{
+  const html = '<!-- Backup HTML gerado em '+new Date().toISOString()+' -->\n' + document.documentElement.outerHTML;
+  downloadFile('backup_page.html', html, 'text/html');
+});
+
+/* Download last auto-backup */
+document.getElementById('btnDownloadAutoBackup').addEventListener('click', ()=>{
+  const raw = localStorage.getItem('cs_last_auto_backup');
+  if (!raw){ alert('Nenhum auto-backup disponível'); return; }
+  const obj = JSON.parse(raw);
+  downloadFile('auto_backup_'+obj.ts.replace(/[:.]/g,'-')+'.json', obj.data, 'application/json');
+});
+
+/* ------------- Relatórios ------------- */
+document.getElementById('btnGerarRelatorio').addEventListener('click', gerarRelatorioPreview);
+document.getElementById('btnImprimirRelatorio').addEventListener('click', imprimirRelatorioFromPreview);
+
+/* Gera preview do relatório em A4 paisagem e mostra em relatorioPreview */
+function gerarRelatorioPreview(){
+  const cond = document.getElementById('relatorioCondominio').value;
+  const periodo = document.getElementById('relatorioPeriodo').value;
+  const hoje = new Date();
+
+  let inicio = new Date();
+  if (periodo === 'semanal') inicio.setDate(hoje.getDate()-7);
+  else if (periodo === 'mensal') inicio.setMonth(hoje.getMonth()-1);
+  else if (periodo === 'semestral') inicio.setMonth(hoje.getMonth()-6);
+  else inicio.setFullYear(hoje.getFullYear()-1);
+
+  const items = state.servicos.filter(s=>{
+    const d = new Date(s.dataAgendada);
+    return (!cond || s.condominio === cond) && (d >= inicio);
+  });
+
+  // Build HTML preview (A4 landscape CSS)
+  const html = buildReportHtml(items, cond, periodo);
+  document.getElementById('relatorioPreview').innerHTML = '<div class="border p-2 bg-white">'+html+'</div>';
+}
+
+/* Print preview content as PDF (opens print dialog with A4 landscape) */
+function imprimirRelatorioFromPreview(){
+  const preview = document.getElementById('relatorioPreview');
+  if (!preview.innerHTML.trim()){ alert('Gere o relatório primeiro.'); return; }
+  const newWin = window.open('', '_blank');
+  const doc = `
+    <!doctype html><html><head><meta charset="utf-8"><title>Relatório</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>@page{size:A4 landscape;} body{font-family:Arial;padding:16px}
+  .historico-box { max-height: 200px; overflow-y: auto; background:#f8f9fa; border:1px solid #ddd; padding:8px; font-size:.9rem; }
+  .historico-item { margin-bottom:6px; border-bottom:1px dashed #ccc; padding-bottom:4px; }
+
+</style>
+    </head><body>${preview.innerHTML}</body></html>`;
+  newWin.document.write(doc); newWin.document.close();
+  // give browser a moment
+  setTimeout(()=>newWin.print(),600);
+}
+
+/* Builds the A4-style report HTML (rows with descr, inicio ano, previsao ano ou 'previsto' and status) */
+
+function buildReportHtml(items, cond, periodo){
+  // Builds a simple A4-style report HTML table with Condomínio column first.
+  const header = `<div style="text-align:center; margin-bottom:12px;"><h3>Relatório de Atividades</h3><div style="color:#666">Condomínio: ${cond || 'Todos'} • Período: ${periodo || '—'}</div></div>`;
+  const tableRows = (items || []).map(s=>{
+    const condominio = escapeHtml(s.condominio || '');
+    const desc = escapeHtml(s.descricao || '');
+    const inicio = s.dataAgendada ? (new Date(s.dataAgendada)).getFullYear() : '';
+    let previsao = (s.previsaoConclusao ? (new Date(s.previsaoConclusao)).getFullYear() : (s.previsao && s.previsao.year ? s.previsao.year : 'Previsto'));
+    // preserve original if status indicates concluded with previsaoConclusao date
+    if((s.status || '').toString().toLowerCase() === 'concluído' && s.previsaoConclusao) previsao = (new Date(s.previsaoConclusao)).getFullYear();
+    const status = escapeHtml(s.status || '');
+    return `<tr>
+      <td style="padding:6px; border:1px solid #ddd">${condominio}</td>
+      <td style="padding:6px; border:1px solid #ddd">${desc}</td>
+      <td style="padding:6px; border:1px solid #ddd">${inicio}</td>
+      <td style="padding:6px; border:1px solid #ddd">${previsao}</td>
+      <td style="padding:6px; border:1px solid #ddd">${status}</td>
+    </tr>`;
+  }).join('');
+  const table = `<table style="width:100%; border-collapse:collapse; font-size:18px;">
+    <thead><tr style="background:#f1f1f1">
+      <th style="padding:8px;border:1px solid #ddd">CONDOMÍNIO</th>
+      <th style="padding:8px;border:1px solid #ddd">DESCRIÇÃO</th>
+      <th style="padding:8px;border:1px solid #ddd">INÍCIO</th>
+      <th style="padding:8px;border:1px solid #ddd">PREVISÃO DE CONCLUSÃO</th>
+      <th style="padding:8px;border:1px solid #ddd">STATUS</th>
+    </tr></thead>
+    <tbody>${tableRows || '<tr><td colspan="5" style="padding:8px;text-align:center">Nenhum registro para o período.</td></tr>'}</tbody>
+  </table>`;
+  return header + table;
+}
+
+
+/* ------------- Stats / Charts (simple) ------------- */
+function atualizarEstatisticas(){
+  // stub - can add charts if desired
+}
+
+/* ------------- Utilities ------------- */
+function toast(msg){
+  // temporary simple toast via alert replacement
+  const el = document.createElement('div');
+  el.className = 'position-fixed bottom-0 end-0 p-3';
+  el.style.zIndex = 99999;
+  el.innerHTML = `<div class="toast show align-items-center text-bg-dark border-0"><div class="d-flex"><div class="toast-body">${msg}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="this.parentElement.parentElement.remove()"></button></div></div>`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3500);
+}
+
+/* ------------- DataTables search & persistence on load ------------- */
+function init(){
+  loadState();
+  populateCondominios();
+  renderTable();
+  atualizarEstatisticas();
+  // restore last auto-backup availability button (disable if none)
+  const last = localStorage.getItem('cs_last_auto_backup');
+  document.getElementById('btnDownloadAutoBackup').disabled = !last;
+}
+
+/* ------------- Auto-save on state change handled by saveState() already ------------- */
+
+/* ------------- Import: allow user restore JSON backup file ------------- */
+function restoreFromFile(file){
+  const r = new FileReader();
+  r.onload = e=>{
+    try{
+      const obj = JSON.parse(e.target.result);
+      if (obj.condominios && obj.servicos){
+        state = obj; saveState(false); // save silently (autoBackup will be triggered by saveState)
+        populateCondominios(); renderTable();
+        toast('Backup restaurado');
+      } else alert('Arquivo de backup inválido');
+    }catch(err){ alert('Erro ao ler arquivo: '+err); }
+  };
+  r.readAsText(file);
+}
+
+/* Drag and drop or file input for restore */
+const inputRestore = document.createElement('input');
+inputRestore.type='file'; inputRestore.accept='.json';
+inputRestore.style.display='none';
+inputRestore.onchange = e=> {
+  const f = e.target.files[0];
+  if (f) restoreFromFile(f);
+};
+document.body.appendChild(inputRestore);
+
+/* quick restore function for user to call */
+function abrirRestaurar(){
+  inputRestore.click();
+}
+
+/* ------------- Initialize app ------------- */
+init();
+
+/* expose some actions globally */
+window.abrirEditar = abrirEditar;
+window.excluirServico = excluirServico;
+window.preencherServico = preencherServico;
+window.abrirRestaurar = abrirRestaurar;
+
+/* End of script */
+
+
+function exportarDados() {
+    const dataStr = JSON.stringify(state, null, 2);
+    const blob = new Blob([dataStr], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "backup_condominios.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+
+function importarDados(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            if(data && data.condominios && data.servicos) {
+                state = data;
+                saveState();
+                populateCondominios();
+                renderTable();
+                alert("Dados importados com sucesso!");
+            } else {
+                alert("Arquivo inválido!");
+            }
+        } catch(err) {
+            alert("Erro ao importar: " + err);
+        }
+    };
+    reader.readAsText(file);
+}
+
+
+function mostrarAba(aba) {
+    const main = document.getElementById('main');
+    const resumo = document.getElementById('resumoSection');
+    if (aba === 'servicos') {
+        main.style.display = '';
+        resumo.style.display = 'none';
+        document.querySelectorAll('#menuTabs .nav-link').forEach(el=>el.classList.remove('active'));
+        document.querySelector("#menuTabs .nav-link:first-child").classList.add('active');
+    } else {
+        main.style.display = 'none';
+        resumo.style.display = '';
+        renderResumoCondominios();
+        document.querySelectorAll('#menuTabs .nav-link').forEach(el=>el.classList.remove('active'));
+        document.querySelector("#menuTabs .nav-link:last-child").classList.add('active');
+    }
+}
+
+function renderResumoCondominios() {
+    const select = document.getElementById('resumoSelect');
+    const content = document.getElementById('resumoContent');
+    if (!select || !content) return;
+
+    // Preencher seletor
+    select.innerHTML = state.condominios.map(c => `<option value="${c}">${c}</option>`).join("");
+    select.onchange = atualizarResumo;
+    atualizarResumo();
+}
+
+function atualizarResumo() {
+    const cond = document.getElementById('resumoSelect').value;
+    const content = document.getElementById('resumoContent');
+    if (!cond || !content) return;
+
+    const servicos = state.servicos.filter(s => s.condominio === cond);
+
+    const grupos = {};
+    servicos.forEach(s => {
+        if (!grupos[s.status]) grupos[s.status] = [];
+        grupos[s.status].push(s);
+    });
+
+    let html = "";
+    for (const status in grupos) {
+        html += `<h6 class="mt-3">${status}</h6><ul class="list-group">`;
+        grupos[status].forEach(s => {
+            html += `<li class="list-group-item"><strong>${s.descricao}</strong> - ${s.dataAgendada || ""}</li>`;
+        });
+        html += "</ul>";
+    }
+
+    content.innerHTML = html || "<p>Nenhum serviço cadastrado.</p>";
+}
+
+
+// === Lógica de recorrência ajustada ===
+const recorrentesConfig = {
+    "Limpeza Filtro Semanal": {dias: 15, antecipacao: 0, imediato: true},
+    "Limpeza Filtro Anual": {dias: 365, antecipacao: 30},
+    "Seguro": {dias: 365, antecipacao: 30},
+    "SPDA": {dias: 365, antecipacao: 30},
+    "Limpeza Caixa d'Água": {dias: 365, antecipacao: 30},
+    "Limpeza Caixa de Gordura": {dias: 180, antecipacao: 30},
+    "DDT": {dias: 180, antecipacao: 30}
+};
+
+// Garante que state sempre tem recorrenciasAtivas
+function ensureRecorrenciasAtivas() {
+    if (!state.recorrenciasAtivas) {
+        state.recorrenciasAtivas = [];
+    }
+}
+
+// Registrar quando criar manualmente
+function registrarRecorrencia(servico) {
+    ensureRecorrenciasAtivas();
+    const cfg = recorrentesConfig[servico.descricao];
+    if (!cfg) return;
+
+    if (cfg.imediato) {
+        // Gera próxima ocorrência imediatamente
+        let proxData = new Date(servico.dataAgendada);
+        proxData.setDate(proxData.getDate() + cfg.dias);
+        let proxDataStr = proxData.toISOString().split('T')[0];
+        const itemRecorrente = {
+            origem: 'Automático',
+            condominio: servico.condominio,
+            descricao: servico.descricao,
+            dataAgendada: proxDataStr,
+            previsaoConclusao: '',
+            status: "Em Planejamento",
+            comentarios: ["Agendado automaticamente"],
+            historico: []
+        };
+        itemRecorrente.historico.push({
+            ts: new Date().toLocaleString(),
+            acao: `Serviço recorrente criado automaticamente (${cfg.dias} dias)`
+        });
+        state.servicos.push(itemRecorrente);
+    } else {
+        // Apenas registra para verificação futura
+        state.recorrenciasAtivas.push({
+            condominio: servico.condominio,
+            descricao: servico.descricao,
+            dataBase: servico.dataAgendada
+        });
+    }
+    saveState();
+}
+
+// Verifica vencimentos e gera recorrentes automaticamente
+function verificarRecorrencias() {
+    ensureRecorrenciasAtivas();
+    const hoje = new Date();
+    const novasRecorrencias = [];
+
+    state.recorrenciasAtivas.forEach(r => {
+        const cfg = recorrentesConfig[r.descricao];
+        if (!cfg) { novasRecorrencias.push(r); return; }
+
+        const dataBase = new Date(r.dataBase);
+        const diff = (dataBase - hoje) / (1000*60*60*24);
+
+        if (diff <= cfg.antecipacao) {
+            let proxData = new Date(dataBase);
+            proxData.setDate(proxData.getDate() + cfg.dias);
+            let proxDataStr = proxData.toISOString().split('T')[0];
+
+            const itemRecorrente = {
+                origem: 'Automático',
+                condominio: r.condominio,
+                descricao: r.descricao,
+                dataAgendada: proxDataStr,
+                previsaoConclusao: '',
+                status: "Em Planejamento",
+                comentarios: ["Agendado automaticamente"],
+                historico: []
+            };
+            itemRecorrente.historico.push({
+                ts: new Date().toLocaleString(),
+                acao: `Serviço recorrente criado automaticamente (${cfg.dias} dias)`
+            });
+            state.servicos.push(itemRecorrente);
+
+            // Atualiza recorrência para próxima data
+            novasRecorrencias.push({
+                condominio: r.condominio,
+                descricao: r.descricao,
+                dataBase: proxDataStr
+            });
+        } else {
+            novasRecorrencias.push(r);
+        }
+    });
+
+    state.recorrenciasAtivas = novasRecorrencias;
+    saveState();
+}
+
+// Chamar verificação sempre ao carregar
+document.addEventListener("DOMContentLoaded", () => {
+  function garantirAtividadesPadrao() {
+    const padrao = [
+      "Análise e conferência da pasta de prestação de contas",
+      "Atendimento a condôminos, colaboradores e prestadores de serviços",
+      "Acompanhamento dos saldos bancários e Liberação de pagamentos",
+      "Apreciação e análise de contratos de prestadores de serviços/fornecedores do condomínio",
+      "Acompanhamento da evolução das contas de consumo do condomínio",
+      "Vistorias prediais semanais nas áreas comuns",
+      "Acompanhamento da evolução das receitas e despesas do condomínio",
+      "Conferência do preenchimento dos checklists da zeladoria/gerência predial",
+      "Conferência da execução das manutenções periódicas contratadas",
+      "Análise das solicitações de acordos judiciais e/ou extrajudiciais de devedores",
+      "Acompanhamento do desempenho dos colaboradores terceirizados",
+      "Acompanhamento de processos judiciais em face do condomínio ou propostos por este",
+      "Mediação de conflitos entre condôminos"
+    ];
+    if (!localStorage.getItem('atividadesFixas')) {
+      localStorage.setItem('atividadesFixas', JSON.stringify(padrao));
+    }
+  }
+
+  garantirAtividadesPadrao();
+
+    verificarRecorrencias();
+});
+// Pós-processamento para pegar apenas o último trecho
+if (typeof s.ultimoHistorico === 'string' && s.ultimoHistorico.includes('|')) {
+    s.ultimoHistorico = s.ultimoHistorico.split('|').pop().trim();
+}
+</script>
+<script>
+(function(){
+  function parseDateFlexible(s) {
+    if(!s) return null;
+    s = s.trim();
+    // try YYYY-MM-DD
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return new Date(s);
+    // try DD/MM/YYYY
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) {
+      const p = s.split('/');
+      return new Date(p[2] + '-' + p[1] + '-' + p[0]);
+    }
+    const d = new Date(s);
+    return isNaN(d) ? null : d;
+  }
+
+  function updateDashboardCounts() {
+    const rows = document.querySelectorAll('#tabelaServicos tbody tr');
+    let concl=0, andam=0, plan=0;
+    let atrasados=[];
+    rows.forEach(r => {
+      if (r.style.display === 'none') return; // skip hidden
+      const status = (r.querySelector('td:nth-child(5)')?.textContent || '').trim();
+      const dataText = (r.querySelector('td:nth-child(3)')?.textContent || '').trim();
+      const cond = (r.querySelector('td:nth-child(1)')?.textContent || '').trim();
+      const desc = (r.querySelector('td:nth-child(2)')?.textContent || '').trim();
+      if (/conclu/i.test(status)) concl++;
+      else if (/andam/i.test(status)) andam++;
+      else plan++;
+      const dt = parseDateFlexible(dataText);
+      if (dt) {
+        const diff = (new Date() - dt) / (1000*60*60*24);
+        if (diff > 30 && /planej/i.test(status)) {
+          atrasados.push(`${cond} - ${desc} (${dataText})`);
+        }
+      }
+    });
+    const resumo = document.getElementById('dashboardResumo');
+    if (resumo) resumo.textContent = `Concluídos: ${concl} | Em Andamento: ${andam} | Em Planejamento: ${plan}`;
+    const atras = document.getElementById('dashboardAtrasados');
+    if (atras) atras.innerHTML = atrasados.length ? '<b>⚠️ Sem atualização há +30 dias:</b><br>' + atrasados.join('<br>') : 'Nenhum serviço pendente de atualização há mais de 30 dias.';
+  }
+
+  function applyFilterAndSearch(status, term) {
+    const rows = document.querySelectorAll('#tabelaServicos tbody tr');
+    const lower = (term || '').toLowerCase();
+    rows.forEach(r => {
+      const statusText = (r.querySelector('td:nth-child(5)')?.textContent || '').trim();
+      const cond = (r.querySelector('td:nth-child(1)')?.textContent || '').toLowerCase();
+      const desc = (r.querySelector('td:nth-child(2)')?.textContent || '').toLowerCase();
+      const matchStatus = (status === 'Todos') || statusText.toLowerCase().includes(status.toLowerCase());
+      const matchSearch = !lower || cond.includes(lower) || desc.includes(lower);
+      r.style.display = (matchStatus && matchSearch) ? '' : 'none';
+    });
+    updateDashboardCounts();
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Bind filter buttons
+    document.querySelectorAll('#etapa1Controls [data-filter-status]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        // set active styling
+        document.querySelectorAll('#etapa1Controls [data-filter-status]').forEach(b=>b.style.boxShadow='');
+        this.style.boxShadow = '0 0 0 2px rgba(59,130,246,0.3)';
+        const st = this.getAttribute('data-filter-status');
+        document.getElementById('searchServiceInput').value = '';
+        applyFilterAndSearch(st,'');
+      });
+    });
+    // If data-filter-status attributes missing (older markup), assign
+    const buttons = document.querySelectorAll('#etapa1Controls button');
+    if (buttons.length && !buttons[0].hasAttribute('data-filter-status')) {
+      const arr = ['Todos','Concluído','Em Andamento','Em Planejamento'];
+      buttons.forEach((b,i)=> b.setAttribute('data-filter-status', arr[i] || 'Todos'));
+    }
+
+    const search = document.getElementById('searchServiceInput');
+    search.addEventListener('input', function(){
+      // find active filter
+      const active = document.querySelector('#etapa1Controls [style*="box-shadow"]')?.getAttribute('data-filter-status') || 'Todos';
+      applyFilterAndSearch(active, this.value);
+    });
+
+    // Initial update
+    updateDashboardCounts();
+
+    // Try to wrap renderServicos to refresh dashboard after it runs
+    if (typeof renderServicos === 'function') {
+      const orig = renderServicos;
+      renderServicos = function() {
+        const res = orig.apply(this, arguments);
+        setTimeout(updateDashboardCounts, 50);
+        return res;
+      }
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  function normalizeText(str) {
+    return str.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+
+  function highlightText(element, term) {
+    if (!term) {
+      element.innerHTML = element.textContent;
+      return;
+    }
+    const text = element.textContent;
+    const regex = new RegExp("(" + term + ")", "ig");
+    element.innerHTML = text.replace(regex, '<mark style="background:yellow;">$1</mark>');
+  }
+
+  function applyFilterAndSearch(status, term) {
+    const rows = document.querySelectorAll('#tabelaServicos tbody tr');
+    const lower = normalizeText(term || '');
+    rows.forEach(r => {
+      const statusText = (r.querySelector('td:nth-child(5)')?.textContent || '').trim();
+      const condCell = r.querySelector('td:nth-child(1)');
+      const descCell = r.querySelector('td:nth-child(2)');
+      const cond = normalizeText(condCell?.textContent || '');
+      const desc = normalizeText(descCell?.textContent || '');
+      const matchStatus = (status === 'Todos') || normalizeText(statusText).includes(normalizeText(status));
+      const matchSearch = !lower || cond.includes(lower) || desc.includes(lower);
+      r.style.display = (matchStatus && matchSearch) ? '' : 'none';
+      if (r.style.display !== 'none') {
+        highlightText(condCell, term);
+        highlightText(descCell, term);
+      } else {
+        if (condCell) condCell.innerHTML = condCell.textContent;
+        if (descCell) descCell.innerHTML = descCell.textContent;
+      }
+    });
+    if (typeof updateDashboardCounts === 'function') updateDashboardCounts();
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const search = document.getElementById('searchServiceInput');
+    if (search) {
+      search.addEventListener('input', function(){
+        const active = document.querySelector('#etapa1Controls [style*="box-shadow"]')?.getAttribute('data-filter-status') || 'Todos';
+        applyFilterAndSearch(active, this.value);
+      });
+    }
+    // Reaplicar após renderizar serviços
+    if (typeof renderServicos === 'function') {
+      const orig = renderServicos;
+      renderServicos = function() {
+        const res = orig.apply(this, arguments);
+        setTimeout(function(){
+          const active = document.querySelector('#etapa1Controls [style*="box-shadow"]')?.getAttribute('data-filter-status') || 'Todos';
+          const term = document.getElementById('searchServiceInput')?.value || '';
+          applyFilterAndSearch(active, term);
+        }, 50);
+        return res;
+      }
+    }
+  });
+})();
+</script>
+<script>
+function atualizarNotificacoesVencimento() {
+    const lista = document.getElementById("listaNotificacoes");
+    if (!lista) return;
+    lista.innerHTML = "";
+    const hoje = new Date();
+    const limite = new Date();
+    limite.setDate(hoje.getDate() + 30);
+
+    let encontrados = 0;
+    state.servicos.forEach(s => {
+        if (s.previsao && s.previsao.trim() !== "") {
+            const dataPrev = new Date(s.previsao);
+            if (dataPrev >= hoje && dataPrev <= limite) {
+                encontrados++;
+                const li = document.createElement("li");
+                li.textContent = `${s.condominio} – ${s.descricao} (Previsto: ${dataPrev.toLocaleDateString("pt-BR")})`;
+                lista.appendChild(li);
+            }
+        }
+    });
+
+    if (encontrados === 0) {
+        const li = document.createElement("li");
+        li.textContent = "✅ Nenhum serviço com vencimento nos próximos 30 dias.";
+        lista.appendChild(li);
+    }
+}
+
+// Integrar com inicialização
+const oldInit = init;
+init = function() {
+    oldInit();
+    atualizarNotificacoesVencimento();
+}
+
+// Integrar com salvar serviços
+const oldSave = salvarServicos;
+salvarServicos = function() {
+    oldSave();
+    atualizarNotificacoesVencimento();
+}
+</script>
+<script>
+function filtrarStatus(status) {
+    const tbody = document.querySelector("#tabelaServicos tbody");
+    if (!tbody) return;
+    for (let row of tbody.rows) {
+        const cell = row.cells[5]; // coluna Status
+        if (!cell) continue;
+        if (status === "Todos" || cell.textContent.includes(status)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    }
+}
+</script>
+<script>
+function pesquisarServicos() {
+    const termo = document.getElementById("campoPesquisa").value.toLowerCase();
+    const tbody = document.querySelector("#tabelaServicos tbody");
+    if (!tbody) return;
+    for (let row of tbody.rows) {
+        const condominio = row.cells[0]?.textContent.toLowerCase() || "";
+        const descricao = row.cells[1]?.textContent.toLowerCase() || "";
+        if (condominio.includes(termo) || descricao.includes(termo)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    }
+}
+</script>
+<script>
+function criarBackupAutomatico() {
+    const data = new Date();
+    const timestamp = data.toISOString().replace(/[:.]/g, "-");
+    const backupKey = `backup_${timestamp}`;
+    localStorage.setItem(backupKey, JSON.stringify(state));
+    console.log("Backup automático criado:", backupKey);
+}
+
+// Envolver funções principais para gerar backup automático
+const oldSalvarServicosBackup = salvarServicos;
+salvarServicos = function() {
+    oldSalvarServicosBackup();
+    criarBackupAutomatico();
+}
+
+const oldAddCondominioBackup = addCondominio;
+addCondominio = function() {
+    oldAddCondominioBackup();
+    criarBackupAutomatico();
+}
+
+const oldRemoverCondominioBackup = removerCondominio;
+removerCondominio = function() {
+    oldRemoverCondominioBackup();
+    criarBackupAutomatico();
+}
+</script>
+<script>
+// === GERAR RELATÓRIO FINAL (Canvas) ===
+document.getElementById("btnGerarRelatorioFinal").addEventListener("click", function () {
+    const cond  = document.getElementById("relatorioCondominioFinal").value;
+    const ini   = document.getElementById("relatorioDataInicio").value;
+    const fim   = document.getElementById("relatorioDataFim").value;
+
+    const dataIni = ini ? new Date(ini) : null;
+    const dataFim = fim ? new Date(fim) : null;
+
+    const filtrados = (state.servicos || []).filter(s => {
+        if (cond && s.condominio !== cond) return false;
+        const d = s.dataAgendada ? new Date(s.dataAgendada) : null;
+        if (dataIni && (!d || d < dataIni)) return false;
+        if (dataFim && (!d || d > dataFim)) return false;
+        return true;
+    });
+
+    const grupos = {
+        "Concluído": [],
+        "Em Andamento": [],
+        "Em Planejamento": []
+    };
+filtrados.forEach(s => {
+    let last = '';
+    if (Array.isArray(s.ultimoHistorico ? [s.ultimoHistorico] : []) && s.ultimoHistorico ? [s.ultimoHistorico] : [].length > 0) {
+        last = s.ultimoHistorico ? [s.ultimoHistorico] : [][s.ultimoHistorico ? [s.ultimoHistorico] : [].length - 1];
+    } else if (Array.isArray(s.comentarios) && s.comentarios.length > 0) {
+        last = s.comentarios[s.comentarios.length - 1];
+    }
+    if (typeof last === 'string' && last.includes('|')) {
+        last = last.split('|').pop().trim();
+    }
+    s.ultimoHistorico = last;
+    // Calcula apenas o último histórico sem quebrar lógica existente
+filtrados.forEach(s => {
+    let last = '';
+    if (Array.isArray(s.ultimoHistorico ? [s.ultimoHistorico] : []) && s.ultimoHistorico ? [s.ultimoHistorico] : [].length > 0) {
+        last = s.ultimoHistorico ? [s.ultimoHistorico] : [][s.ultimoHistorico ? [s.ultimoHistorico] : [].length - 1];
+    } else if (Array.isArray(s.comentarios) && s.comentarios.length > 0) {
+        last = s.comentarios[s.comentarios.length - 1];
+    }
+    if (typeof last === 'string' && last.includes('|')) {
+        last = last.split('|').pop().trim();
+    }
+    s.ultimoHistorico = last;
+        s.ultimoHistorico = (Array.isArray(s.ultimoHistorico ? [s.ultimoHistorico] : []) && s.ultimoHistorico ? [s.ultimoHistorico] : [].length > 0) ? s.ultimoHistorico ? [s.ultimoHistorico] : [][s.ultimoHistorico ? [s.ultimoHistorico] : [].length-1] : (Array.isArray(s.comentarios) && s.comentarios.length > 0 ? s.comentarios[s.comentarios.length-1] : '');
+    });
+        const st = s.status || "";
+        if (/conclu/i.test(st)) grupos["Concluído"].push(s);
+        else if (/andam/i.test(st)) grupos["Em Andamento"].push(s);
+        else grupos["Em Planejamento"].push(s);
+    });
+
+    const atividadesFixas = JSON.parse(localStorage.getItem("atividadesPadrao") || "null") || [
+  "Análise e conferência da pasta de prestação de contas",
+  "Atendimento a condôminos, colaboradores e prestadores de serviços",
+  "Acompanhamento dos saldos bancários e Liberação de pagamentos",
+  "Apreciação e análise de contratos de prestadores de serviços/fornecedores do condomínio",
+  "Acompanhamento da evolução das contas de consumo do condomínio",
+  "Vistorias prediais semanais nas áreas comuns",
+  "Acompanhamento da evolução das receitas e despesas do condomínio",
+  "Conferência do preenchimento dos checklists da zeladoria/gerência predial",
+  "Conferência da execução das manutenções periódicas contratadas",
+  "Análise das solicitações de acordos judiciais e/ou extrajudiciais de devedores",
+  "Acompanhamento do desempenho dos colaboradores terceirizados",
+  "Acompanhamento de processos judiciais em face do condomínio ou propostos por este",
+  "Mediação de conflitos entre condôminos"
+];
+
+    
+    // Monta o relatório com layout bonito (capa laranja)
+    const conclHtml = (grupos["Concluído"] || []).map(s => {
+        const ano = s.dataAgendada ? new Date(s.dataAgendada).getFullYear() : '';
+        const desc = escapeHtml(s.descricao || '');
+        const condc = escapeHtml(s.condominio || '');
+        const comentarios = Array.isArray(s.comentarios) && s.comentarios.length ? ' — ' + escapeHtml(s.comentarios[s.comentarios.length-1]) : (s.comentarios ? ' — ' + escapeHtml(s.comentarios && s.comentarios.length ? s.comentarios[s.comentarios.length-1] : '') : '');
+        return `<li><strong>${condc}:</strong> ${desc}${ano ? ' — ' + ano : ''}${comentarios}</li>`;
+    }).join('') || '<li>Nenhum registro concluído.</li>';
+
+    const andHtml = (grupos["Em Andamento"] || []).map(s => {
+        const ano = s.dataAgendada ? new Date(s.dataAgendada).getFullYear() : '';
+        const desc = escapeHtml(s.descricao || '');
+        const condc = escapeHtml(s.condominio || '');
+        const comentarios = Array.isArray(s.comentarios) && s.comentarios.length ? ' — ' + escapeHtml(s.comentarios[s.comentarios.length-1]) : (s.comentarios ? ' — ' + escapeHtml(s.comentarios && s.comentarios.length ? s.comentarios[s.comentarios.length-1] : '') : '');
+        return `<li><strong>${condc}:</strong> ${desc}${ano ? ' — ' + ano : ''}${comentarios}</li>`;
+    }).join('') || '<li>Nenhum registro em andamento.</li>';
+
+    const planHtml = (grupos["Em Planejamento"] || []).map(s => {
+        const ano = s.dataAgendada ? new Date(s.dataAgendada).getFullYear() : '';
+        const desc = escapeHtml(s.descricao || '');
+        const condc = escapeHtml(s.condominio || '');
+        const comentarios = Array.isArray(s.comentarios) && s.comentarios.length ? ' — ' + escapeHtml(s.comentarios[s.comentarios.length-1]) : (s.comentarios ? ' — ' + escapeHtml(s.comentarios && s.comentarios.length ? s.comentarios[s.comentarios.length-1] : '') : '');
+        return `<li><strong>${condc}:</strong> ${desc}${ano ? ' — ' + ano : ''}${comentarios}</li>`;
+    }).join('') || '<li>Nenhum registro em planejamento.</li>';
+
+    const gestaoHtml = (atividadesFixas || []).map(a => `<li>${escapeHtml(a)}</li>`).join('') || '<li>Sem atividades cadastradas.</li>';
+
+    const html = `
+    <div class="report-page" style="width:100%;min-height:210mm;background:#fff;font-family:Montserrat, sans-serif;padding:16px;">
+      <div class="cover" style="display:flex;align-items:flex-start;position:relative;height:220px;margin-bottom:12px;">
+        <div class="left-cover" style="padding:24px;width:55%;">
+          <div style="font-family:'League Gothic',serif;font-size:56px;line-height:0.95;margin:0">RELATÓRIO DE</div>
+          <div style="font-family:'League Gothic',serif;font-size:56px;line-height:0.95;margin:0">ATIVIDADES</div>
+          <p style="margin-top:12px;color:#6b7280;font-weight:300;margin-bottom:6px">SÍNDICO PROFISSIONAL</p>
+          <p style="font-weight:700;font-size:20px;margin-top:6px;border-bottom:4px solid #FF7B00;display:inline-block;padding-bottom:2px;">THIAGO ROCHA</p>
+        </div>
+        <div style="position:absolute;right:10px;top:16px;width:38%;height:200px;background:#FF7B00;color:#fff;padding:24px;text-align:right;box-sizing:border-box;border-radius:2px;">
+          <div style="font-weight:700;font-size:18px">ROCHA CONSULTORIA</div>
+          <div style="font-weight:700;font-size:18px">CONDOMINIAL</div>
+        </div>
+      </div>
+      <div class="content p-2" style="padding-left:0;">
+        <div class="section"><div class="linha-tracejada"></div>
+<h2>[ ATIVIDADES CONCLUÍDAS ]</h2>
+<div class="linha-tracejada"></div><ul style="margin-top:8px">${conclHtml}</ul></div>
+        <div class="section"><h2>[ ATIVIDADES EM ANDAMENTO ]</h2>
+<div class="linha-tracejada"></div><ul style="margin-top:8px">${andHtml}</ul></div>
+        <div class="section"><h2>[ ATIVIDADES EM PLANEJAMENTO ]</h2>
+<div class="linha-tracejada"></div><ul style="margin-top:8px">${planHtml}</ul></div>
+        <div class="section"><h2>
+<div class="linha-tracejada"></div>
+<h2>[ ATIVIDADES DESENVOLVIDAS NA GESTÃO ]</h2>
+<ul>
+  <li>Análise e conferência da pasta de prestação de contas</li>
+  <li>Atendimento a condôminos, colaboradores e prestadores de serviços</li>
+  <li>Acompanhamento dos saldos bancários e liberação de pagamentos</li>
+  <li>Apreciação e análise de contratos de prestadores de serviços/fornecedores do condomínio</li>
+  <li>Acompanhamento da evolução das contas de consumo do condomínio</li>
+  <li>Vistorias prediais semanais nas áreas comuns</li>
+  <li>Acompanhamento da evolução das receitas e despesas do condomínio</li>
+  <li>Conferência do preenchimento dos checklists da zeladoria/gerência predial</li>
+  <li>Conferência da execução das manutenções periódicas contratadas</li>
+  <li>Análise das solicitações de acordos judiciais e/ou extrajudiciais de devedores</li>
+  <li>Acompanhamento do desempenho dos colaboradores terceirizados</li>
+  <li>Acompanhamento de processos judiciais em face do condomínio ou propostos por este</li>
+  <li>Mediação de conflitos entre condôminos</li>
+</ul>
+
+      </div>
+    </div>`;
+
+    document.getElementById("relatorioPreview").innerHTML = html;
+    
+});
+// Pós-processamento para pegar apenas o último trecho
+if (typeof s.ultimoHistorico === 'string' && s.ultimoHistorico.includes('|')) {
+    s.ultimoHistorico = s.ultimoHistorico.split('|').pop().trim();
+}</script>
+<!-- IMPRIMIR RELATÓRIO FINAL (PDF) - gerador usando html2pdf (mesmo layout do Canvas) -->
+<script>
+// ===== Modal e lógica de edição de atividades =====
+document.addEventListener('DOMContentLoaded', function () {
+    const modalHtml = `
+    <div class="modal fade" id="modalEditarAtividades" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Editar Lista de Atividades Padrão</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <textarea id="listaAtividadesPadrao" class="form-control" rows="8"
+              placeholder="Digite uma atividade por linha"></textarea>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button class="btn btn-primary" id="btnSalvarAtividadesPadrao">Salvar</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+    const btn = document.getElementById('btnEditarAtividades');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            const lista = JSON.parse(localStorage.getItem('atividadesPadrao') || '['Análise e conferência da pasta de prestação de contas', 'Atendimento a condôminos, colaboradores e prestadores de serviços', 'Acompanhamento dos saldos bancários e Liberação de pagamentos', 'Apreciação e análise de contratos de prestadores de serviços/fornecedores do condomínio', 'Acompanhamento da evolução das contas de consumo do condomínio', 'Vistorias prediais semanais nas áreas comuns', 'Acompanhamento da evolução das receitas e despesas do condomínio', 'Conferência do preenchimento dos checklists da zeladoria/gerência predial', 'Conferência da execução das manutenções periódicas contratadas', 'Análise das solicitações de acordos judiciais e/ou extrajudiciais de devedores', 'Acompanhamento do desempenho dos colaboradores terceirizados', 'Acompanhamento de processos judiciais em face do condomínio ou propostos por este', 'Mediação de conflitos entre condôminos']');
+            document.getElementById('listaAtividadesPadrao').value = lista.join('\n');
+            new bootstrap.Modal(document.getElementById('modalEditarAtividades')).show();
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'btnSalvarAtividadesPadrao') {
+            const linhas = document.getElementById('listaAtividadesPadrao')
+                .value.split('\n').map(l=>l.trim()).filter(l=>l);
+            localStorage.setItem('atividadesPadrao', JSON.stringify(linhas));
+            bootstrap.Modal.getInstance(document.getElementById('modalEditarAtividades')).hide();
+            alert('Lista de atividades salva com sucesso!');
+        }
+    });
+});
+
+</script>
+<!-- Modal para Editar Atividades -->
+<div class="modal fade" id="modalEditarAtividades" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Editar Lista de Atividades Padrão</h5>
+<button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<textarea class="form-control" id="listaAtividadesPadrao" placeholder="Digite uma atividade por linha" rows="12"></textarea>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+<button class="btn btn-primary" id="btnSalvarAtividadesPadrao">Salvar</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+// --- Modal Editar Atividades - funcional ---
+document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('btnEditarAtividades');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            const lista = JSON.parse(localStorage.getItem('atividadesPadrao') || '[]');
+            document.getElementById('listaAtividadesPadrao').value = lista.join('\\n');
+            new bootstrap.Modal(document.getElementById('modalEditarAtividades')).show();
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'btnSalvarAtividadesPadrao') {
+            const linhas = document.getElementById('listaAtividadesPadrao')
+                .value.split('\\n').map(l=>l.trim()).filter(l=>l);
+            localStorage.setItem('atividadesPadrao', JSON.stringify(linhas));
+            bootstrap.Modal.getInstance(document.getElementById('modalEditarAtividades')).hide();
+            alert('Lista de atividades salva com sucesso!');
+        }
+    });
+});
+</script>
+<script>
+function prepararRelatorioParaPDF() {
+  const preview = document.getElementById("relatorioPreview");
+  if (!preview) return;
+
+  // Remove page-breaks e wrappers antigos
+  preview.querySelectorAll(".page-break").forEach(el => el.remove());
+  preview.querySelectorAll(".section-wrapper").forEach(wrapper => {
+    while (wrapper.firstChild) wrapper.parentNode.insertBefore(wrapper.firstChild, wrapper);
+    wrapper.remove();
+  });
+
+  const titulos = Array.from(preview.querySelectorAll("h2, h3, h4"));
+
+  titulos.forEach((titulo, i) => {
+    // Cria wrapper para título + conteúdo
+    const wrapper = document.createElement("div");
+    wrapper.className = "section-wrapper";
+    titulo.parentNode.insertBefore(wrapper, titulo);
+    wrapper.appendChild(titulo);
+
+    let next = wrapper.nextElementSibling;
+    while (next && !titulos.includes(next)) {
+      const toMove = next;
+      next = wrapper.nextElementSibling;
+      wrapper.appendChild(toMove);
+    }
+
+    // Verifica se existe conteúdo além do título
+    const hasContent = wrapper.textContent.trim().length > titulo.textContent.trim().length;
+
+    // Para a primeira seção, força quebra para isolar capa
+    if (i === 0) {
+      const capaBreak = document.createElement("div");
+      capaBreak.className = "page-break";
+      wrapper.parentNode.insertBefore(capaBreak, wrapper);
+    }
+
+    // Para demais seções, só insere page-break se tiver conteúdo
+    if (i > 0 && hasContent) {
+      const breakDiv = document.createElement("div");
+      breakDiv.className = "page-break";
+      wrapper.parentNode.insertBefore(breakDiv, wrapper);
+    }
+  });
+}
+
+document.getElementById('btnImprimirRelatorioFinal').addEventListener('click', async () => {
+  try {
+    const preview = document.getElementById("relatorioPreview");
+    if (!preview || !preview.innerHTML.trim()) {
+      alert("Clique primeiro em 'Gerar Relatório Final (Canvas)' para gerar o conteúdo.");
+      return;
+    }
+
+    prepararRelatorioParaPDF();
+
+    const opt = {
+      margin: [10, 10, 10, 10],
+      filename: 'Relatorio_Final.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+      pagebreak: { mode: ['css'] }
+    };
+
+    const originalFontSize = document.body.style.fontSize;
+document.body.style.fontSize = '110%';
+await html2pdf().from(preview).set(opt).save();
+document.body.style.fontSize = originalFontSize;
+  } catch (e) {
+    console.error("Erro ao gerar PDF:", e);
+    alert("Erro ao gerar PDF. Veja o console para mais detalhes.");
+  }
+});
+</script><script>
+(function(){
+  // Função para adicionar log de histórico detalhado
+  function adicionarLog(servicoId, acao, detalhes) {
+    const state = JSON.parse(localStorage.getItem('state') || '{}');
+    if (!state.historicos) state.historicos = {};
+    if (!state.historicos[servicoId]) state.historicos[servicoId] = [];
+    state.historicos[servicoId].push({
+      usuario: 'Admin',
+      dataHora: new Date().toLocaleString('pt-BR'),
+      acao: acao,
+      detalhes: detalhes || ''
+    });
+    localStorage.setItem('state', JSON.stringify(state));
+  }
+
+  // Hook no salvar serviço para registrar histórico
+  if (typeof salvarEdicaoServico === 'function') {
+    const originalSalvar = salvarEdicaoServico;
+    salvarEdicaoServico = function() {
+      const servicoId = document.getElementById('editServicoId').value;
+      const desc = document.getElementById('editDescricao').value;
+      const status = document.getElementById('editStatus').value;
+      adicionarLog(servicoId, 'Edição', `Descrição: ${desc}, Status: ${status}`);
+      return originalSalvar.apply(this, arguments);
+    }
+  }
+
+  if (typeof btnAddServico === 'function') {
+    const originalAdd = btnAddServico;
+    btnAddServico = function() {
+      const r = originalAdd.apply(this, arguments);
+      try {
+        const state = JSON.parse(localStorage.getItem('state') || '{}');
+        if (state.servicos && state.servicos.length) {
+          const ultimo = state.servicos[state.servicos.length-1];
+          adicionarLog(ultimo.id, 'Criação', `Descrição: ${ultimo.descricao}, Status: ${ultimo.status}`);
+        }
+      } catch(e){}
+      return r;
+    }
+  }
+
+  // Mostrar histórico na edição
+  if (typeof abrirEdicaoServico === 'function') {
+    const originalAbrir = abrirEdicaoServico;
+    abrirEdicaoServico = function(id) {
+      originalAbrir.apply(this, arguments);
+      const state = JSON.parse(localStorage.getItem('state') || '{}');
+      const logs = (state.historicos && state.historicos[id]) || [];
+      const container = document.createElement('div');
+      container.style.maxHeight = '150px';
+      container.style.overflowY = 'auto';
+      container.style.fontSize = '12px';
+      container.style.marginTop = '8px';
+      container.style.padding = '4px';
+      container.style.border = '1px solid #ddd';
+      container.style.background = '#f9fafb';
+      container.innerHTML = '<b>Histórico de Alterações:</b><br>' +
+        (logs.length ? logs.map(l => `[${l.dataHora}] ${l.usuario} - ${l.acao} (${l.detalhes})`).join('<br>') : 'Sem histórico');
+      const modal = document.getElementById('modalEdicaoServico').querySelector('.modal-content');
+      modal.appendChild(container);
+    }
+  }
+
+  // Dashboard melhorado - já temos updateDashboardCounts, vamos sobrescrever
+  function updateDashboardCounts() {
+    const rows = document.querySelectorAll('#tabelaServicos tbody tr');
+    let concl=0, andam=0, plan=0;
+    let atrasados=[];
+    rows.forEach(r => {
+      if (r.style.display === 'none') return;
+      const status = (r.querySelector('td:nth-child(5)')?.textContent || '').trim();
+      const dataText = (r.querySelector('td:nth-child(3)')?.textContent || '').trim();
+      const cond = (r.querySelector('td:nth-child(1)')?.textContent || '').trim();
+      const desc = (r.querySelector('td:nth-child(2)')?.textContent || '').trim();
+      if (/conclu/i.test(status)) concl++;
+      else if (/andam/i.test(status)) andam++;
+      else if (/planej/i.test(status)) plan++;
+      const dt = parseDateFlexible(dataText);
+      if (dt) {
+        const diff = (new Date() - dt) / (1000*60*60*24);
+        if (diff > 30 && /planej/i.test(status)) {
+          atrasados.push(`${cond} - ${desc} (${dataText})`);
+        }
+      }
+    });
+    const resumo = document.getElementById('dashboardResumo');
+    if (resumo) resumo.textContent = `Concluídos: ${concl} | Em Andamento: ${andam} | Em Planejamento: ${plan}`;
+    const atras = document.getElementById('dashboardAtrasados');
+    if (atras) atras.innerHTML = atrasados.length ? '<b>⚠️ Sem atualização há +30 dias:</b><br>' + atrasados.join('<br>') : 'Nenhum serviço pendente há mais de 30 dias.';
+  }
+
+  // Reusar parseDateFlexible da Etapa 1
+  function parseDateFlexible(s) {
+    if(!s) return null;
+    s = s.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return new Date(s);
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) {
+      const p = s.split('/');
+      return new Date(p[2] + '-' + p[1] + '-' + p[0]);
+    }
+    const d = new Date(s);
+    return isNaN(d) ? null : d;
+  }
+
+  document.addEventListener('DOMContentLoaded', updateDashboardCounts);
+  if (typeof renderServicos === 'function') {
+    const orig = renderServicos;
+    renderServicos = function() {
+      const res = orig.apply(this, arguments);
+      setTimeout(updateDashboardCounts, 50);
+      return res;
+    }
+  }
+})();
+</script><script>
+(function(){
+  function gerarNomeBackup() {
+    const d = new Date();
+    const pad = n => n.toString().padStart(2,'0');
+    return `backup_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
+  }
+
+  function salvarBackupIncremental() {
+    try {
+      const state = localStorage.getItem('state');
+      if (!state) return;
+      const backups = JSON.parse(localStorage.getItem('backupsIncrementais') || '{}');
+      const nome = gerarNomeBackup();
+      backups[nome] = state;
+      localStorage.setItem('backupsIncrementais', JSON.stringify(backups));
+      renderListaBackups();
+    } catch(e){ console.error("Erro ao salvar backup incremental", e); }
+  }
+
+  function renderListaBackups() {
+    const div = document.getElementById('listaBackups');
+    if (!div) return;
+    const backups = JSON.parse(localStorage.getItem('backupsIncrementais') || '{}');
+    if (!Object.keys(backups).length) {
+      div.innerHTML = "Nenhum backup incremental salvo ainda.";
+      return;
+    }
+    let html = "<ul style='list-style:disc; margin-left:18px;'>";
+    Object.keys(backups).sort().reverse().forEach(nome => {
+      html += `<li>${nome} 
+        <button onclick="(function(){localStorage.setItem('state', localStorage.getItem('backupsIncrementais') ? JSON.parse(localStorage.getItem('backupsIncrementais'))['${nome}'] : '{}'); location.reload();})()" style='margin-left:6px;'>Restaurar</button>
+        <button onclick="(function(){const backups=JSON.parse(localStorage.getItem('backupsIncrementais')); delete backups['${nome}']; localStorage.setItem('backupsIncrementais', JSON.stringify(backups)); location.reload();})()" style='margin-left:4px; color:red;'>Excluir</button>
+      </li>`;
+    });
+    html += "</ul>";
+    div.innerHTML = html;
+  }
+
+  // Hook nos eventos importantes
+  function hookFunc(nome, fn) {
+    if (typeof fn === 'function') {
+      return function() {
+        const r = fn.apply(this, arguments);
+        setTimeout(salvarBackupIncremental, 100);
+        return r;
+      }
+    }
+    return fn;
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    renderListaBackups();
+    if (typeof salvarEdicaoServico !== 'undefined') salvarEdicaoServico = hookFunc('salvarEdicaoServico', salvarEdicaoServico);
+    if (typeof btnAddServico !== 'undefined') btnAddServico = hookFunc('btnAddServico', btnAddServico);
+    if (typeof excluirServico !== 'undefined') excluirServico = hookFunc('excluirServico', excluirServico);
+    if (typeof salvarCondominio !== 'undefined') salvarCondominio = hookFunc('salvarCondominio', salvarCondominio);
+  });
+})();
+</script><script>
+// Salvar referência do antigo salvarEdicao
+const oldSalvarEdicao = salvarEdicao;
+
+salvarEdicao = function() {
+    const id = document.getElementById("editId").value;
+    const servico = state.servicos.find(s => s.id == id);
+    if (servico) {
+        const agora = new Date().toLocaleString("pt-BR");
+        const logEntry = `Alterado em ${agora} – Status: ${document.getElementById("editStatus").value}, Observações: ${document.getElementById("editObs").value}`;
+        if (!servico.historico) servico.historico = [];
+        servico.historico.push(logEntry);
+    }
+    oldSalvarEdicao();
+}
+
+// Mostrar histórico ao abrir modal
+const oldEditarServico = editarServico;
+editarServico = function(id) {
+    oldEditarServico(id);
+    const servico = state.servicos.find(s => s.id == id);
+    const historicoDiv = document.getElementById("historicoAlteracoes");
+    if (historicoDiv) {
+        historicoDiv.innerHTML = "";
+        if (servico && servico.historico && servico.historico.length > 0) {
+            const ul = document.createElement("ul");
+            ul.className = "list-disc pl-5 text-sm text-gray-700";
+            servico.historico.forEach(entry => {
+                const li = document.createElement("li");
+                li.textContent = entry;
+                ul.appendChild(li);
+            });
+            historicoDiv.appendChild(ul);
+        } else {
+            historicoDiv.textContent = "Nenhuma alteração registrada.";
+        }
+    }
+}
+</script><script id="debug-modal-close-script">
+(function(){
+  function tryForceCloseModal() {
+    const modalEl = document.getElementById('modalEditar') || document.getElementById('modalEditarServico') || document.querySelector('.modal.show');
+    if (!modalEl) {
+      console.log('DEBUG: nenhum modal encontrado para fechar.');
+      return false;
+    }
+    try {
+      if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+        let m = bootstrap.Modal.getInstance(modalEl);
+        if (!m) m = new bootstrap.Modal(modalEl);
+        m.hide();
+        console.log('DEBUG: bootstrap.Modal.hide() chamado');
+      }
+    } catch(err) {
+      console.warn('DEBUG: erro ao usar bootstrap.Modal.hide()', err);
+      try {
+        modalEl.classList.remove('show');
+        modalEl.style.display = 'none';
+        document.body.classList.remove('modal-open');
+        document.querySelectorAll('.modal-backdrop').forEach(b => b.remove());
+        modalEl.dispatchEvent(new Event('hidden.bs.modal'));
+        console.log('DEBUG: fechamento manual forçado');
+      } catch(e2) {
+        console.error('DEBUG: fallback manual também falhou', e2);
+      }
+    }
+    return !(modalEl.classList && modalEl.classList.contains('show'));
+  }
+
+  document.addEventListener('click', function(e){
+    const el = e.target;
+    if (!el) return;
+    const id = el.id || '';
+    if (id === 'btnSalvarEdicao' || id === 'btnSalvarServico' || id === 'btnSalvar') {
+      console.log('DEBUG: clique em botão salvar detectado (id='+id+')');
+      setTimeout(function(){
+        const modalEl = document.getElementById('modalEditar') || document.getElementById('modalEditarServico') || document.querySelector('.modal.show');
+        const isShown = modalEl && modalEl.classList && modalEl.classList.contains('show');
+        console.log('DEBUG: estado do modal 300ms após salvar => shown =', isShown);
+        if (isShown) {
+          console.log('DEBUG: modal ainda aberto — tentando forçar fechamento...');
+          tryForceCloseModal();
+        } else {
+          console.log('DEBUG: modal já estava fechado corretamente.');
+        }
+      }, 300);
+    }
+  }, true);
+})();
+</script><div class="container mt-3"><div class="card card-section p-3 mb-3 no-pdf"><div class="d-flex justify-content-center align-items-center mb-3"><h5 class="mb-0">🌦️ Previsão do Tempo</h5></div><div class="d-flex justify-content-center flex-wrap gap-2 mb-3"><label>Cidade:</label><select class="form-select d-inline w-auto" id="cidadeSelect"><option value="Santos">Santos</option><option value="São Vicente">São Vicente</option><option value="Praia Grande">Praia Grande</option></select><label>Dias:</label><select class="form-select d-inline w-auto" id="diasSelect"><option value="3">3</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="15">15</option></select><button class="btn btn-primary" id="atualizarBtn">🔄 Atualizar agora</button></div><div class="d-flex flex-wrap justify-content-center gap-2" id="previsaoContainer"></div></div></div><script>
+async function carregarPrevisao() {
+  const cidade = document.getElementById('cidadeSelect').value;
+  const dias = document.getElementById('diasSelect').value;
+  const container = document.getElementById('previsaoContainer');
+  container.innerHTML = "⏳ Atualizando...";
+
+  const cidadesCoords = {
+    "Santos": {lat: -23.9608, lon: -46.3336},
+    "São Vicente": {lat: -23.967, lon: -46.391},
+    "Praia Grande": {lat: -24.0058, lon: -46.4023}
+  };
+
+  const coords = cidadesCoords[cidade];
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&daily=precipitation_sum,precipitation_hours,precipitation_probability_max&timezone=auto&forecast_days=${dias}`;
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    const diasPrevisao = data.daily.time;
+    const mm = data.daily.precipitation_sum;
+    const prob = data.daily.precipitation_probability_max;
+    const horas = data.daily.precipitation_hours;
+
+    container.innerHTML = "";
+    // Resetar altura antes de recalcular
+    document.querySelectorAll('#previsaoContainer div').forEach(c => c.style.height = 'auto');
+    diasPrevisao.forEach((dia, i) => {
+      const card = document.createElement("div");
+      card.className = "p-2 text-center border rounded shadow-sm";
+      card.style = "min-width: 150px; background: white;";
+      const dataBr = new Date(dia).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'});
+      const icone = mm[i] > 0 ? '🌧️' : '☀️';
+      card.innerHTML = `<strong>${dataBr}</strong><br>${icone}<br>${mm[i]} mm<br>${prob[i]}% chance<br>${horas[i]}h de chuva`;
+      container.appendChild(card);
+// Após adicionar todos os cards, se for o último, ajusta altura
+if (i === diasPrevisao.length - 1) {
+  const cards = container.querySelectorAll('div');
+  let maxH = 0;
+  cards.forEach(c => maxH = Math.max(maxH, c.offsetHeight));
+  cards.forEach(c => c.style.height = maxH + 'px');
+}
+    });
+  } catch (e) {
+    container.innerHTML = "⚠️ Erro ao carregar previsão.";
+  }
+}
+
+document.getElementById('atualizarBtn').addEventListener('click', carregarPrevisao);
+carregarPrevisao();
+setInterval(carregarPrevisao, 30 * 60 * 1000);
+</script></body>
+<div class="p-3" id="resumoSection" style="display:none;">
+<h5>Resumo por Condomínio</h5>
+<select class="form-select mb-3" id="resumoSelect"></select>
+<div id="resumoContent"></div>
+</div>
+</html>
